@@ -15,6 +15,10 @@ Pearson's correlation test, two-tailed, at a 5% significance level.
 
 `Global YouTube Statistics.csv` is dataset Ds075 (Global YouTube Statistics 2023, Kaggle), kept as downloaded: 995 channels and 28 variables. We use `subscribers` and `video.views`.
 
+## Result
+
+Pearson's r = 0.751 (t = 35.84, df = 993, p < 0.001, 95% CI 0.723 to 0.777), so we reject H0: channels with more subscribers tend to have more total video views. Without the 8 channels that show zero views, r = 0.824 (n = 987), so the conclusion holds. Both variables are strongly right-skewed (skewness 5.5 and 7.2), which is a limitation for Pearson's test.
+
 ## How to run
 
 Open the `.Rproj` file in RStudio and run `run_all.R`. It needs tidyverse (`install.packages("tidyverse")`) and runs the scripts in `R/` in order:
