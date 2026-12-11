@@ -18,3 +18,10 @@ cat("Rows:", nrow(youtube_data), "\n")
 cat("Columns:", ncol(youtube_data), "\n\n")
 
 print(names(youtube_data))
+str(youtube_data)
+summary(youtube_data)
+
+cat("\n--- Missing values by column ---\n")
+print(colSums(is.na(youtube_data)))
+
+cat("\nNumber of duplicate rows:", sum(duplicated(youtube_data)), "\n")
