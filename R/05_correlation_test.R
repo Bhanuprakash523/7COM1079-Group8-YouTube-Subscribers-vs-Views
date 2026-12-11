@@ -23,3 +23,19 @@ if (p_value < significance_level) {
 } else {
   cat("Decision: Do not reject the null hypothesis (H0).\n")
 }
+
+# Sensitivity check without zero-view channels
+positive_views_data <- analysis_data %>%
+  filter(video_views > 0)
+
+cat("\n--- Sensitivity check: excluding zero-view channels ---\n")
+cat("Observations included:", nrow(positive_views_data), "\n")
+
+sensitivity_test <- cor.test(
+  positive_views_data$subscribers,
+  positive_views_data$video_views,
+  method = "pearson",
+  alternative = "two.sided"
+)
+
+print(sensitivity_test)
